@@ -1,10 +1,25 @@
 # Changelog
 
+## [Unreleased]
+
+### Agregado
+
+- Añadida una suite de validaciones estáticas y pruebas aisladas del chatbot en `tests/`.
+- Añadido workflow de GitHub Actions para ejecutar las validaciones en pushes y pull requests.
+- Añadido el artículo sobre el diseño adictivo de TikTok, la sanción comunicada por la Comisión Europea y recomendaciones educativas para familias.
+
+## [1.9.0]
+
+### Cambiado
+
+- Eliminada la dependencia de Firebase/Firestore del sitio y del chatbot.
+- El chatbot conserva la detección de intenciones, respuestas y flujos en el navegador, sin persistir conversaciones ni eventos.
+
 ## [v1.8.0] - 03/04/2026
 
 ### Agregado
 
-- Initialize Firebase in index.html and expose db helpers; update chatbot.js to capture the original user text, use it for display, and log intent events to Firestore. Added async logEvent helper that writes intent_detected and unresolved_message documents (with createdAt and page)
+- Update chatbot.js to capture the original user text and use it for display; this version temporarily added event logging that was later removed in the Unreleased changes above.
 
 ---
 

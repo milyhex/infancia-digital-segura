@@ -1,20 +1,42 @@
-<div id="floatingChat" class="floating-chat hidden">
+<div
+  id="floatingChat"
+  class="floating-chat hidden"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="chatTitle"
+>
   <div class="chat-header">
-    Deva 💜
-    <button onclick="closeChat()" aria-label="Cerrar chat">✖</button>
+    <span id="chatTitle">Deva 💜</span>
+    <button type="button" onclick="closeChat()" aria-label="Cerrar chat">
+      ✖
+    </button>
   </div>
 
-  <div class="chat-body" id="chatMessages"></div>
+  <div
+    class="chat-body"
+    id="chatMessages"
+    role="log"
+    aria-live="polite"
+    aria-relevant="additions"
+    aria-atomic="false"
+  ></div>
 
   <div class="chat-input">
     <input
       type="text"
       id="userInput"
       placeholder="Escribí tu duda..."
+      aria-label="Escribí tu duda para Deva"
       onkeydown="if (event.key === 'Enter') sendMessage();"
     />
-    <button type="button" onclick="sendMessage()">➤</button>
+    <button
+      type="button"
+      onclick="sendMessage()"
+      aria-label="Enviar mensaje"
+    >
+      ➤
+    </button>
   </div>
 
-  <div class="chat-options"></div>
+  <div class="chat-options" role="group" aria-label="Opciones de respuesta"></div>
 </div>

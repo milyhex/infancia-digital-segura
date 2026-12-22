@@ -17,6 +17,7 @@
     />
 
     <meta property="og:title" content="Infancia Digital Segura" />
+    <meta property="og:site_name" content="Proyecto Deva" />
     <meta
       property="og:description"
       content="Guías claras para familias: señales de alerta, prevención y acompañamiento."
@@ -38,6 +39,7 @@
       name="twitter:description"
       content="Guías claras para familias: señales de alerta, prevención y acompañamiento."
     />
+    <meta name="twitter:url" content="https://proyectodeva.com.ar/" />
 
     <meta
       name="description"
@@ -54,13 +56,17 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
     <a
       class="deva-float"
       href="#"
       onclick="openChatFromFloat(event)"
       aria-label="Hablar con Deva"
+      aria-controls="floatingChat"
+      aria-expanded="false"
     >
-      <img src="assets/deva-sticker.png" alt="Deva, guardiana del proyecto" />
+      <img src="assets/deva-sticker.webp" alt="Deva, guardiana del proyecto" width="256" height="389" loading="lazy" decoding="async" />
     </a>
 
     <header class="container header">
@@ -68,8 +74,11 @@
       <div class="brand hero-layout">
         <div class="hero-image">
           <img
-            src="assets/deva-hero.png"
+            src="assets/deva-hero.webp"
             alt="Deva presentando Infancia Digital Segura"
+            width="768"
+            height="512"
+            fetchpriority="high"
           />
         </div>
 
@@ -90,14 +99,14 @@
       </div>
 
       <nav class="nav">
-        <a class="active" href="/">Inicio</a>
+        <a class="active" href="/" aria-current="page">Inicio</a>
         <a href="blog.html">Blog</a>
         <a href="deva.html" class="btn">Deva</a>
         <a href="glosario.html" class="btn">Glosario</a>
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
       <section class="card">
         <h2>💜 ¿Por qué nace Proyecto Deva?</h2>
 
@@ -132,7 +141,13 @@
           con Deva. Te va a guiar con información clara y simple.
         </p>
 
-        <button class="btn-mail" onclick="openChatFromFloat(event)">
+        <button
+          class="btn-mail"
+          onclick="openChatFromFloat(event)"
+          aria-label="Abrir chat con Deva"
+          aria-controls="floatingChat"
+          aria-expanded="false"
+        >
           💜Hablá con Deva
         </button>
 
@@ -196,47 +211,6 @@
           >
         </p>
 
-        <p class="small">
-          📷
-          <a
-            href="https://www.instagram.com/proyecto_deva/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram (@proyecto_deva)
-          </a>
-          · 🧵
-          <a
-            href="https://www.threads.com/@proyecto_deva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Threads (@proyecto_deva)
-          </a>
-          · 𝕏
-          <a
-            href="https://x.com/proyecto_deva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            X (@proyecto_deva)
-          </a>
-          · 📘
-          <a
-            href="https://www.facebook.com/ProyectoDeva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Facebook (Deva Elaine)
-          </a>
-
-          <!--
-          ·
-          🎵
-          <a href="https://www.tiktok.com/@proyecto_deva" target="_blank" rel="noopener noreferrer">
-          TikTok (@proyecto_deva)
-          </a> -->
-        </p>
       </div>
     </footer>
 
@@ -245,30 +219,5 @@
     </script>
 
     <script src="chatbot.js"></script>
-
-    <script type="module">
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
-      import {
-        getFirestore,
-        addDoc,
-        collection,
-      } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
-
-      const firebaseConfig = {
-        apiKey: "AIzaSyAy7kYbqVVaiPq2CpM_pKivF5jZM3G5MkE",
-        authDomain: "proyecto-deva.firebaseapp.com",
-        projectId: "proyecto-deva",
-        storageBucket: "proyecto-deva.firebasestorage.app",
-        messagingSenderId: "1013673989451",
-        appId: "1:1013673989451:web:83059601a7bc2072ca04ce",
-      };
-
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-
-      window.db = db;
-      window.addDoc = addDoc;
-      window.collection = collection;
-    </script>
   </body>
 </html>

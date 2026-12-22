@@ -18,6 +18,11 @@
 
     <meta property="og:title" content="Glosario | Infancia Digital Segura" />
     <meta
+      name="description"
+      content="Glosario de seguridad digital con explicaciones simples sobre grooming, privacidad, redes, juegos online y otros conceptos."
+    />
+    <meta property="og:site_name" content="Proyecto Deva" />
+    <meta
       property="og:description"
       content="Conceptos clave para entender mejor el mundo digital de niños y adolescentes."
     />
@@ -41,6 +46,7 @@
       name="twitter:description"
       content="Conceptos clave para entender mejor el mundo digital de niños y adolescentes."
     />
+    <meta name="twitter:url" content="https://proyectodeva.com.ar/glosario.html" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="chatbot.css" />
@@ -53,8 +59,17 @@
   </head>
 
   <body>
-    <a class="deva-float" href="#" onclick="openChatFromFloat(event)">
-      <img src="assets/deva-sticker.png" alt="Deva, guardiana del proyecto" />
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <a
+      class="deva-float"
+      href="#"
+      onclick="openChatFromFloat(event)"
+      aria-label="Hablar con Deva"
+      aria-controls="floatingChat"
+      aria-expanded="false"
+    >
+      <img src="assets/deva-sticker.webp" alt="Deva, guardiana del proyecto" width="256" height="389" loading="lazy" decoding="async" />
     </a>
 
     <header class="container header">
@@ -66,13 +81,14 @@
       </div>
 
       <nav class="nav">
-        <a class="active" href="/">Inicio</a>
+        <a href="/">Inicio</a>
         <a href="blog.html">Blog</a>
         <a href="deva.html" class="btn">Deva</a>
+        <a class="active btn" href="glosario.html" aria-current="page">Glosario</a>
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
       <section class="card">
         <h2>Buscar término</h2>
         <p class="glossary-intro">
@@ -80,20 +96,32 @@
           hablamos de internet, redes, videojuegos y seguridad digital.
         </p>
 
+        <label class="visually-hidden" for="glossarySearch"
+          >Buscar término en el glosario</label
+        >
         <input
           type="text"
           id="glossarySearch"
           class="glossary-search"
           placeholder="Ej: grooming, phishing, privacidad..."
-          aria-label="Buscar término en el glosario"
+          aria-controls="glossaryList"
+          aria-describedby="noResultsMessage"
         />
-        <p id="noResultsMessage" class="muted small glossary-empty" hidden>
+        <p
+          id="noResultsMessage"
+          class="muted small glossary-empty"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+        >
           No encontramos ese término en el glosario.
         </p>
+        <p id="glossaryStatus" class="visually-hidden" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card">
-        <h2>Términos</h2>
+      <section class="card" aria-labelledby="glossaryTermsTitle">
+        <h2 id="glossaryTermsTitle">Términos</h2>
 
         <div class="glossary-list" id="glossaryList">
           <div class="glossary-letter">A</div>
@@ -399,47 +427,6 @@
           >
         </p>
 
-        <p class="small">
-          📷
-          <a
-            href="https://www.instagram.com/proyecto_deva/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram (@proyecto_deva)
-          </a>
-          · 🧵
-          <a
-            href="https://www.threads.com/@proyecto_deva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Threads (@proyecto_deva)
-          </a>
-          · 𝕏
-          <a
-            href="https://x.com/proyecto_deva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            X (@proyecto_deva)
-          </a>
-          · 📘
-          <a
-            href="https://www.facebook.com/ProyectoDeva"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Facebook (Deva Elaine)
-          </a>
-
-          <!--
-          ·
-          🎵
-          <a href="https://www.tiktok.com/@proyecto_deva" target="_blank" rel="noopener noreferrer">
-          TikTok (@proyecto_deva)
-          </a> -->
-        </p>
       </div>
     </footer>
 
@@ -450,6 +437,7 @@
       const terms = document.querySelectorAll(".glossary-item");
       const letters = document.querySelectorAll(".glossary-letter");
       const emptyMessage = document.getElementById("noResultsMessage");
+      const statusMessage = document.getElementById("glossaryStatus");
 
       searchInput.addEventListener("input", function () {
         const query = this.value.toLowerCase().trim();
@@ -491,6 +479,9 @@
         });
 
         emptyMessage.hidden = visibleCount !== 0;
+        statusMessage.textContent = query
+          ? `${visibleCount} término${visibleCount === 1 ? "" : "s"} encontrado${visibleCount === 1 ? "" : "s"}.`
+          : `${visibleCount} términos disponibles.`;
       });
     </script>
 

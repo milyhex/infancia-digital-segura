@@ -1,3 +1,15 @@
+let chatOpener = null;
+
+window.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  const chat = document.getElementById("floatingChat");
+  if (chat && !chat.classList.contains("hidden")) {
+    event.preventDefault();
+    window.closeChat();
+  }
+});
+
 window.addEventListener("DOMContentLoaded", async () => {
   const res = await fetch("chatbot.html");
   const html = await res.text();
@@ -481,11 +493,26 @@ window.sendOption = function (nextKey, label) {
 
 window.openChatFromFloat = function (e) {
   e.preventDefault();
-  document.getElementById("floatingChat").classList.remove("hidden");
+
+  const chat = document.getElementById("floatingChat");
+  if (!chat) return;
+
+  chatOpener = e.currentTarget || document.activeElement;
+  chat.classList.remove("hidden");
+  chatOpener?.setAttribute("aria-expanded", "true");
+  document.getElementById("userInput")?.focus();
 };
 
 window.closeChat = function () {
-  document.getElementById("floatingChat").classList.add("hidden");
+  const chat = document.getElementById("floatingChat");
+  if (!chat) return;
+
+  chat.classList.add("hidden");
+
+  const opener = chatOpener;
+  chatOpener = null;
+  opener?.setAttribute("aria-expanded", "false");
+  opener?.focus();
 };
 
 window.sendMessage = function () {
@@ -512,25 +539,9 @@ window.sendMessage = function () {
 
   if (intent) {
     response = intent.response;
-
-    logEvent({
-      type: "intent_detected",
-      text: originalText,
-      intent: intent.name,
-      resolved: true,
-      page: window.location.pathname,
-    });
   } else {
     response =
       "Perdón 💜 creo que no entendí bien. ¿Podés explicármelo de otra forma? O si preferís, podés escribirme por mail.";
-
-    logEvent({
-      type: "unresolved_message",
-      text: originalText,
-      intent: null,
-      resolved: false,
-      page: window.location.pathname,
-    });
   }
 
   const botMsg = document.createElement("div");
@@ -565,23 +576,6 @@ window.sendMessage = function () {
   chat.scrollTop = chat.scrollHeight;
 };
 
-async function logEvent(event) {
-  try {
-    const docRef = await window.addDoc(
-      window.collection(window.db, "chat_events"),
-      {
-        ...event,
-        sessionId: getSessionId(),
-        createdAt: new Date().toISOString(),
-      },
-    );
-
-    console.log("Guardado OK, id:", docRef.id);
-  } catch (e) {
-    console.error("Error guardando evento", e);
-  }
-}
-
 function detectIntent(text) {
   let bestIntent = null;
   let bestScore = 0;
@@ -602,15 +596,4 @@ function detectIntent(text) {
   }
 
   return bestIntent;
-}
-
-function getSessionId() {
-  let sessionId = localStorage.getItem("chat_id");
-
-  if (!sessionId) {
-    sessionId = "session_" + Math.random().toString(36).substring(2, 10);
-    localStorage.setItem("chat_id", sessionId);
-  }
-
-  return sessionId;
 }

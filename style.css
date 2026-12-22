@@ -369,6 +369,15 @@ main.container {
   }
 }
 
+@media (max-width: 600px) {
+  .deva-float {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 76px;
+    height: 76px;
+  }
+}
+
 /* Deva pequeña al lado del título */
 
 .secret-title {
@@ -586,4 +595,47 @@ a:hover {
 
 .blog-card:hover .post-readmore {
   transform: translateX(2px);
+}
+
+/* Accesibilidad: foco visible y contenido auxiliar */
+:where(a, button, input, summary):focus-visible {
+  outline: 3px solid #f0d4ff;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3000;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #f0d4ff;
+  color: #1a1a2e;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  color: #1a1a2e;
+  text-decoration: none;
+  transform: translateY(0);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#main-content {
+  scroll-margin-top: 1rem;
 }

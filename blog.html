@@ -18,6 +18,11 @@
 
     <meta property="og:title" content="Blog | Infancia Digital Segura" />
     <meta
+      name="description"
+      content="Guías breves y claras para familias sobre redes, juegos online, grooming y acompañamiento digital."
+    />
+    <meta property="og:site_name" content="Proyecto Deva" />
+    <meta
       property="og:description"
       content="Guías claras para familias: señales de alerta, prevención y acompañamiento."
     />
@@ -38,6 +43,7 @@
       name="twitter:description"
       content="Guías claras para familias: señales de alerta, prevención y acompañamiento."
     />
+    <meta name="twitter:url" content="https://proyectodeva.com.ar/blog.html" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="chatbot.css" />
@@ -50,14 +56,18 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
     <!-- Deva flotante -->
     <a
       class="deva-float"
       href="#"
       onclick="openChatFromFloat(event)"
       aria-label="Hablar con Deva"
+      aria-controls="floatingChat"
+      aria-expanded="false"
     >
-      <img src="assets/deva-sticker.png" alt="Deva, guardiana del proyecto" />
+      <img src="assets/deva-sticker.webp" alt="Deva, guardiana del proyecto" width="256" height="389" loading="lazy" decoding="async" />
     </a>
 
     <header class="container header">
@@ -69,17 +79,27 @@
       </div>
 
       <nav class="nav">
-        <a class="active" href="/">Inicio</a>
+        <a href="/">Inicio</a>
+        <a class="active" href="blog.html" aria-current="page">Blog</a>
         <a href="deva.html" class="btn">Deva</a>
         <a href="glosario.html" class="btn">Glosario</a>
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="main-content">
       <section class="blog-section">
         <h2>💜Artículos para acompañar mejor</h2>
 
         <div class="grid">
+          <a
+            class="card linkcard blog-card"
+            href="posts/tiktok-diseno-adictivo-multa-europa.html"
+          >
+            <h3>TikTok y el diseño adictivo</h3>
+            <p>Qué significa la multa europea y cómo acompañar mejor.</p>
+            <span class="post-readmore">Leer artículo →</span>
+          </a>
+
           <a
             class="card linkcard blog-card"
             href="posts/guia-tiktok-para-familias.html"
